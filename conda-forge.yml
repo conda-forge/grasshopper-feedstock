@@ -5,6 +5,11 @@ github:
 conda_build:
   error_overlinking: true
 conda_forge_output_validation: true
+# linux_aarch64 is cross-compiled on linux_64 (tests run under emulation).
+# osx_arm64 is built natively on Azure's arm64 macOS agents, like geant4-feedstock,
+# so the package tests can run.
 build_platform:
-  osx_arm64: osx_64
   linux_aarch64: linux_64
+provider:
+  osx_arm64: azure
+test: native_and_emulated
